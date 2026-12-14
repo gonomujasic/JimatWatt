@@ -1,0 +1,29 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+**/secrets.h
+**/cloud_config.json
+**/.streamlit/secrets.toml
+*.key
+*.pem
+*.p12
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+# PlatformIO / editors
+.pio/
+.vscode/
+.idea/
+# Local data, trained models and databases
+*.pkl
+*.sqlite*
+*.db
+*.jsonl
+*.log
+.DS_Store

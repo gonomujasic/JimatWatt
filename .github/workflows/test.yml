@@ -1,0 +1,21 @@
+name: JimatWatt tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r server/requirements.txt pytest httpx
+      - run: PYTHONPATH=. pytest -q
+        working-directory: server
+      - name: Dashboard syntax
+        run: python -m compileall -q dashboard
+      - name: Original RF and household regression tests (when local assets are supplied)
+        if: ${{ hashFiles('dashboard/models/home_regressors.joblib', 'dashboard/data/household_demand_15min.csv') != '' }}
+        run: |
+          pip install -r dashboard/requirements.txt
+          cd dashboard
+          PYTHONPATH=.:tests python -m unittest discover -s tests -v
